@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - Auth System{% endblock %}
+
+{% block content %}
+<h1> User Profile</h1>
+
+<div class="user-info">
+    <div style="display: flex; align-items: center; margin-bottom: 1.5rem;">
+        <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; font-weight: bold; margin-right: 1rem;">
+            {{ user[1][0].upper() }}
+        </div>
+        <div>
+            <h3 style="margin: 0; color: #333;">{{ user[1] }}</h3>
+            <p style="margin: 0; color: #666; font-size: 14px;">{{ user[2] }}</p>
+        </div>
+    </div>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+        <div>
+            <strong>User ID:</strong> #{{ user[0] }}
+        </div>
+        <div>
+            <strong>Provider:</strong> 
+            <span class="provider-badge provider-{{ user[4] }}">{{ user[4] }}</span>
+        </div>
+    </div>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+        <div>
+            <strong>Account Created:</strong><br>
+            <span style="font-size: 14px; color: #666;">{{ user[6] }}</span>
+        </div>
+        <div>
+            <strong>Account Status:</strong><br>
+            {% if user[7] %}
+                <span style="color: #28a745; font-weight: 600;"> Active</span>
+            {% else %}
+                <span style="color: #dc3545; font-weight: 600;"> Inactive</span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- <div style="background: rgba(255, 255, 255, 0.8); padding: 1.5rem; border-radius: 15px; margin-bottom: 2rem; border: 1px solid rgba(255, 255, 255, 0.3);">
+    <h3 style="margin-bottom: 1rem;"> Account Settings</h3>
+    
+    <div style="display: grid; gap: 1rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid #eee;">
+            <span> Email Notifications</span>
+            <button onclick="toggleSetting(this)" class="btn" style="padding: 6px 12px; font-size: 12px; background: #28a745; color: white; width: auto;">ON</button>
+        </div>
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid #eee;">
+            <span> Two-Factor Authentication</span>
+            <button onclick="toggleSetting(this)" class="btn" style="padding: 6px 12px; font-size: 12px; background: #dc3545; color: white; width: auto;">OFF</button>
+        </div>
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid #eee;">
+            <span> Dark Mode</span>
+            <button onclick="toggleSetting(this)" class="btn" style="padding: 6px 12px; font-size: 12px; background: #dc3545; color: white; width: auto;">OFF</button>
+        </div>
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0;">
+            <span> Mobile Notifications</span>
+            <button onclick="toggleSetting(this)" class="btn" style="padding: 6px 12px; font-size: 12px; background: #28a745; color: white; width: auto;">ON</button>
+        </div>
+    </div>
+</div> -->
+
+<!-- <div style="background: rgba(255, 255, 255, 0.8); padding: 1.5rem; border-radius: 15px; margin-bottom: 2rem; border: 1px solid rgba(255, 255, 255, 0.3);">
+    <h3 style="margin-bottom: 1rem;"> Account Statistics</h3>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem;">
+        <div style="text-align: center; padding: 1rem; background: rgba(102, 126, 234, 0.1); border-radius: 10px;">
+            <div style="font-size: 24px; font-weight: bold; color: #667eea;">15</div>
+            <div style="font-size: 12px; color: #666;">Login Sessions</div>
+        </div>
+        
+        <div style="text-align: center; padding: 1rem; background: rgba(40, 167, 69, 0.1); border-radius: 10px;">
+            <div style="font-size: 24px; font-weight: bold; color: #28a745;">7</div>
+            <div style="font-size: 12px; color: #666;">Days Active</div>
+        </div>
+        
+        <div style="text-align: center; padding: 1rem; background: rgba(255, 193, 7, 0.1); border-radius: 10px;">
+            <div style="font-size: 24px; font-weight: bold; color: #ffc107;">3</div>
+            <div style="font-size: 12px; color: #666;">Devices Used</div>
+        </div>
+    </div>
+</div> -->
+
+<div style="text-align: center;">
+    <button onclick="editProfile()" class="btn btn-primary">Edit Profile</button>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary"> Back to Dashboard</a>
+</div>
+
+<script>
+function toggleSetting(button) {
+    const isOn = button.textContent === 'ON';
+    button.textContent = isOn ? 'OFF' : 'ON';
+    button.style.background = isOn ? '#dc3545' : '#28a745';
+    
+    // Add animation
+    button.style.transform = 'scale(0.95)';
+    setTimeout(() => {
+        button.style.transform = 'scale(1)';
+    }, 150);
+    
+    // Show notification
+    showNotification(`Setting ${isOn ? 'disabled' : 'enabled'}!`, 'success');
+}
+
+function editProfile() {
+    const modal = document.createElement('div');
+    modal.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        animation: fadeIn 0.3s ease-out;
+    `;
+    
+    modal.innerHTML = `
+        <div style="background: white; padding: 2rem; border-radius: 15px; max-width: 400px; width: 90%; animation: slideUp 0.3s ease-out;">
+            <h3 style="margin-bottom: 1rem;"> Edit Profile</h3>
+            <div style="margin-bottom: 1rem;">
+                <label style="display: block; margin-bottom: 0.5rem;">Username:</label>
+                <input type="text" value="{{ user[1] }}" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 5px;">
+            </div>
+            <div style="margin-bottom: 1rem;">
+                <label style="display: block; margin-bottom: 0.5rem;">Email:</label>
+                <input type="email" value="{{ user[2] }}" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 5px;">
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <button onclick="saveProfile()" style="flex: 1; padding: 10px; background: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer;">Save</button>
+                <button onclick="closeModal()" style="flex: 1; padding: 10px; background: #6c757d; color: white; border: none; border-radius: 5px; cursor: pointer;">Cancel</button>
+            </div>
+        </div>
+    `;
+    
+    document.body.appendChild(modal);
+    
+    window.closeModal = function() {
+        modal.style.animation = 'fadeOut 0.3s ease-in';
+        setTimeout(() => modal.remove(), 300);
+    };
+    
+    window.saveProfile = function() {
+        showNotification('Profile updated successfully!', 'success');
+        closeModal();
+    };
+    
+    modal.addEventListener('click', function(e) {
+        if (e.target === modal) closeModal();
+    });
+}
+
+function showNotification(message, type) {
+    const notification = document.createElement('div');
+    notification.className = `flash-message flash-${type}`;
+    notification.textContent = message;
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 1000;
+        animation: slideInRight 0.3s ease-out;
+        max-width: 300px;
+    `;
+    
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.style.animation = 'slideOutRight 0.3s ease-in';
+        setTimeout(() => notification.remove(), 300);
+    }, 3000);
+}
+</script>
+
+<style>
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideOutRight {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(100%); opacity: 0; }
+}
+</style>
+{% endblock %}

@@ -1,0 +1,31 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*.so
+
+# Secret environment variables
+.env
+
+*.env
+
+# Virtual environment
+venv/
+ENV/
+env/
+*.egg-info/
+
+# SQLite DB
+*.sqlite3
+
+# Logs and local files
+*.log
+*.pid
+
+# IDE/editor folders
+.vscode/
+.idea/
+
+# OS-specific
+.DS_Store
+Thumbs.db
+

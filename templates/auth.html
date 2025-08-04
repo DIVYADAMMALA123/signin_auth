@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}
+{% if mode == 'login' %}Sign In{% else %}Sign Up{% endif %} - Auth System
+{% endblock %}
+
+{% block content %}
+<h2>
+    {% if mode == 'login' %}
+         Sign In
+    {% else %}
+         Create Account
+    {% endif %}
+</h2>
+
+<!-- OAuth Buttons -->
+<div style="margin-bottom: 1rem;">
+    <a href="{{ url_for('google_auth') }}" class="btn btn-google">
+         Continue with Google
+    </a>
+    <a href="{{ url_for('facebook_auth') }}" class="btn btn-facebook">
+         Continue with Facebook
+    </a>
+</div>
+
+<div class="oauth-divider">
+    <span>or</span>
+</div>
+
+<!-- Traditional Form -->
+<form method="POST">
+    {% if mode == 'signup' %}
+    <div class="form-group">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
+    </div>
+    {% endif %}
+    
+    <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+    </div>
+    
+    <div class="form-group">
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required minlength="6">
+    </div>
+    
+    <button type="submit" class="btn btn-primary">
+        {% if mode == 'login' %}Sign In{% else %}Create Account{% endif %}
+    </button>
+</form>
+
+<div class="auth-links">
+    {% if mode == 'login' %}
+        Don't have an account? <a href="{{ url_for('signup') }}">Sign up here</a>
+    {% else %}
+        Already have an account? <a href="{{ url_for('login') }}">Sign in here</a>
+    {% endif %}
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('form');
+    const submitBtn = form.querySelector('button[type="submit"]');
+    
+    form.addEventListener('submit', function(e) {
+        submitBtn.textContent = ' Processing...';
+        submitBtn.disabled = true;
+        
+        setTimeout(() => {
+            if (submitBtn.disabled) {
+                submitBtn.textContent = '{% if mode == "login" %}Sign In{% else %}Create Account{% endif %}';
+                submitBtn.disabled = false;
+            }
+        }, 3000);
+    });
+
+    // Password strength indicator for signup
+    const passwordInput = document.getElementById('password');
+    const strengthIndicator = document.createElement('div');
+    strengthIndicator.style.cssText = 'font-size: 12px; margin-top: 5px; transition: all 0.3s ease;';
+    passwordInput.parentElement.appendChild(strengthIndicator);
+    
+    passwordInput.addEventListener('input', function() {
+        const password = this.value;
+        let strength = 0;
+        let message = '';
+        let color = '#dc3545';
+        
+        if (password.length >= 6) strength++;
+        if (password.match(/[a-z]/)) strength++;
+        if (password.match(/[A-Z]/)) strength++;
+        if (password.match(/[0-9]/)) strength++;
+        if (password.match(/[^a-zA-Z0-9]/)) strength++;
+        
+        switch(strength) {
+            case 0:
+            case 1:
+                message = 'Weak password';
+                color = '#dc3545';
+                break;
+            case 2:
+            case 3:
+                message = 'Medium password';
+                color = '#ffc107';
+                break;
+            case 4:
+            case 5:
+                message = 'Strong password';
+                color = '#28a745';
+                break;
+        }
+        
+        strengthIndicator.textContent = password ? ` ${message}` : '';
+        strengthIndicator.style.color = color;
+    });
+});
+</script>
+{% endblock %}

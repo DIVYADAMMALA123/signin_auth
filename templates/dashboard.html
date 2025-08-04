@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Auth System{% endblock %}
+
+{% block content %}
+<h1> Welcome,to the dashboard !</h1>
+
+<div class="user-info">
+    <h3>Account Information</h3>
+    <p><strong>Username:</strong> {{ username }}</p>
+    <p><strong>Authentication Method:</strong> 
+        <span class="provider-badge provider-{{ provider }}">{{ provider }}</span>
+    </p>
+    <p><strong>Status:</strong> <span style=" font-weight: 600;"> Active</span></p>
+</div>
+
+<!-- <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+    <div style=" padding: 1.5rem; border-radius: 12px; text-align: center; border: 1px solid rgba(40, 167, 69, 0.2);">
+        <h4 style=" margin-bottom: 0.5rem;"> Security</h4>
+        <p style="font-size: 14px; color: #666;">Your account is protected with modern authentication</p>
+    </div>
+    
+    <div style=" padding: 1.5rem; border-radius: 12px; text-align: center; border: 1px solid rgba(102, 126, 234, 0.2);">
+        <h4 style=" margin-bottom: 0.5rem;"> Fast Access</h4>
+        <p style="font-size: 14px; color: #666;">Quick login with OAuth providers</p>
+    </div>
+    
+    <div style=" padding: 1.5rem; border-radius: 12px; text-align: center; border: 1px solid rgba(255, 193, 7, 0.2);">
+        <h4 style=" margin-bottom: 0.5rem;"> Multi-Platform</h4>
+        <p style="font-size: 14px;">Works across all your devices</p>
+    </div>
+</div> -->
+
+<div style="text-align: center;">
+    <a href="{{ url_for('profile') }}" class="btn btn-primary"> View Profile</a>
+    <a href="{{ url_for('logout') }}" class="btn btn-secondary"> Logout</a>
+</div>
+
+<!-- <div style="margin-top: 2rem; padding: 1rem; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.3);">
+    <h4 style="margin-bottom: 1rem;"> Quick Actions</h4>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.5rem;">
+        <button onclick="showNotification('Profile updated!', 'success')" class="btn" style="padding: 8px; font-size: 14px; background: #17a2b8; color: white;">Update Profile</button>
+        <button onclick="showNotification('Settings saved!', 'success')" class="btn" style="padding: 8px; font-size: 14px; background: #6f42c1; color: white;">Settings</button>
+        <button onclick="showNotification('Help center opened!', 'info')" class="btn" style="padding: 8px; font-size: 14px; background: #fd7e14; color: white;">Help</button>
+    </div>
+</div>
+
+<script>
+function showNotification(message, type) {
+    const notification = document.createElement('div');
+    notification.className = `flash-message flash-${type}`;
+    notification.textContent = message;
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 1000;
+        animation: slideInRight 0.3s ease-out;
+        max-width: 300px;
+    `;
+    
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.style.animation = 'slideOutRight 0.3s ease-in';
+        setTimeout(() => notification.remove(), 300);
+    }, 3000);
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Add welcome animation
+    const title = document.querySelector('h1');
+    title.style.animation = 'bounce 1s ease-in-out';
+    
+    // Add current time
+    const timeDisplay = document.createElement('div');
+    timeDisplay.style.cssText = 'text-align: center; font-size: 14px; margin-top: 1rem;';
+    
+    function updateTime() {
+        const now = new Date();
+        timeDisplay.textContent = ` Last updated: ${now.toLocaleTimeString()}`;
+    }
+    
+    updateTime();
+    setInterval(updateTime, 1000);
+    
+    document.querySelector('.container').appendChild(timeDisplay);
+});
+</script>
+
+<style>
+@keyframes bounce {
+    0%, 20%, 60%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-20px); }
+    80% { transform: translateY(-10px); }
+}
+
+@keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideOutRight {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(100%); opacity: 0; }
+}
+</style> -->
+{% endblock %}

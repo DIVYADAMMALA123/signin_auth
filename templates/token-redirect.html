@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head><title>Redirecting...</title></head>
+<body>
+<script>
+  const hash = window.location.hash.substring(1);
+  const params = new URLSearchParams(hash);
+  const query = new URLSearchParams();
+
+  for (const [key, value] of params.entries()) {
+    query.set(key, value);
+  }
+
+  // Redirect to server callback with query
+  window.location.href = `/auth/callback/facebook?${query.toString()}`;
+</script>
+<p> Redirecting...</p>
+</body>
+</html>

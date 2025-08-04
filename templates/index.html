@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome - Auth System{% endblock %}
+
+{% block content %}
+<h1><b > Welcome Back</b></h1>
+<h2>Sign in to your account</h2>
+
+<p style="text-align: center;  margin-bottom: 2rem;">
+    Secure authentication with multiple sign-in options
+</p>
+
+<div style="text-align: center;">
+    <a href="{{ url_for('login') }}" class="btn btn-primary">Sign In</a>
+    <a href="{{ url_for('signup') }}" class="btn btn-secondary">Create Account</a>
+</div>
+
+<!-- <div style="margin-top: 2rem; text-align: center; color: #888; font-size: 14px;">
+    <h3 style="margin-bottom: 1rem;">Features:</h3>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; text-align: left;">
+        <div>✅ Google OAuth</div>
+        <div>✅ Facebook OAuth</div>
+        <div>✅ Email/Password</div>
+        <div>✅ Secure Sessions</div>
+        <div>✅ SQLite Database</div>
+        <div>✅ Supabase Integration</div>
+    </div>
+</div> -->
+{% endblock %}
